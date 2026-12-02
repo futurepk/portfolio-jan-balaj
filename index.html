@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-20">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jan Balaj · Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Jan Balaj, full-stack developer in training at Syntra West. React, TypeScript, Node.js and PostgreSQL.">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='%23f3f5fa' text-anchor='middle'%3EJB%3C/text%3E%3C/svg%3E">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-space: #05070d;
+      --color-void: #0a0f1c;
+      --color-orbit: #111a2e;
+      --color-nebula: #3d6bf5;
+      --color-nebula-light: #6f93ff;
+      --color-star: #f3f5fa;
+      --color-dust: #8d96aa;
+
+      --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+      --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    @layer components {
+      .eyebrow {
+        @apply inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-star/80;
+      }
+      /* Het blauwe bolletje achter elke eyebrow: puur decoratie, dus via CSS. */
+      .eyebrow::after {
+        content: "";
+        @apply size-1.5 rounded-full bg-nebula shadow-[0_0_10px_rgb(61_107_245/0.9)];
+      }
+
+      .btn-pill {
+        @apply inline-flex items-center gap-2 rounded-full border border-nebula/60 px-5 py-2 text-sm text-star transition duration-300 hover:border-nebula hover:bg-nebula hover:shadow-[0_0_24px_rgb(61_107_245/0.45)] focus:outline-none focus:ring-2 focus:ring-nebula-light;
+      }
+
+      .btn-round {
+        @apply grid size-10 shrink-0 place-items-center rounded-full border border-white/20 text-star transition duration-300 hover:border-nebula hover:bg-nebula/20 focus:outline-none focus:ring-2 focus:ring-nebula-light;
+      }
+
+      .tile {
+        @apply flex aspect-square flex-col items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-void/80 p-2 text-center text-[0.7rem] text-star/90 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-nebula/50 hover:bg-orbit lg:text-xs;
+      }
+
+      /* Tailwind heeft geen writing-mode-klasse; gewone CSS in een component. */
+      .vertical-label {
+        writing-mode: vertical-rl;
+        @apply text-xs tracking-[0.2em] text-dust;
+      }
+
+      .frame-corner {
+        @apply pointer-events-none absolute text-sm leading-none font-light text-star/70;
+      }
+
+      .nav-link {
+        @apply rounded text-dust transition hover:text-star focus:outline-none focus:ring-2 focus:ring-nebula data-active:text-star;
+      }
+
+      .h2 {
+        @apply font-display text-4xl leading-tight font-medium tracking-tight text-star lg:text-5xl;
+      }
+
+      .lead {
+        @apply text-sm leading-relaxed text-dust lg:text-base;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-space bg-[url(img/sterren.webp)] font-sans text-star antialiased">
+  <a href="#home" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-nebula focus:px-4 focus:py-2">Skip to content</a>
+
+  <!-- 0. HEADER -->
+  <header id="kop" class="sticky top-0 z-50 border-b border-white/5 bg-space/80 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 lg:px-8">
+      <a href="#home" class="rounded font-display text-2xl font-semibold tracking-tight focus:outline-none focus:ring-2 focus:ring-nebula" aria-label="Jan Balaj, back to top">JB</a>
+
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-9 text-sm">
+          <li><a class="nav-link" data-nav="home" href="#home">Home</a></li>
+          <li><a class="nav-link" data-nav="projects" href="#projects">Projects</a></li>
+          <li><a class="nav-link" data-nav="about" href="#about">About</a></li>
+          <li><a class="nav-link" data-nav="experience" href="#experience">Experience</a></li>
+          <li><a class="nav-link" data-nav="contact" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="btn-pill hidden px-4 py-1.5 sm:inline-flex">Let's talk <i class="bi bi-arrow-up-right text-xs" aria-hidden="true"></i></a>
+        <button id="menu-knop" type="button" class="btn-round md:hidden" aria-expanded="false" aria-controls="mobiel-menu" aria-label="Open menu">
+          <i id="menu-icoon" class="bi bi-list" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobiel-menu" aria-label="Mobile" class="border-t border-white/10 bg-space/95 md:hidden" hidden>
+      <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-base">
+        <li><a class="nav-link block px-2 py-2" data-nav="home" href="#home">Home</a></li>
+        <li><a class="nav-link block px-2 py-2" data-nav="projects" href="#projects">Projects</a></li>
+        <li><a class="nav-link block px-2 py-2" data-nav="about" href="#about">About</a></li>
+        <li><a class="nav-link block px-2 py-2" data-nav="experience" href="#experience">Experience</a></li>
+        <li><a class="nav-link block px-2 py-2" data-nav="contact" href="#contact">Contact</a></li>
+        <li class="pt-2"><a href="#contact" class="btn-pill">Let's talk <i class="bi bi-arrow-up-right text-xs" aria-hidden="true"></i></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- overflow-hidden op main: de planeet mag uit de rand lopen zonder horizontale scrollbalk -->
+  <main class="relative overflow-hidden">
+
+    <!-- 1. HERO -->
+    <section id="home" aria-labelledby="home-titel" class="relative isolate">
+      <!-- Planeet + banen (decoratie) -->
+      <div id="planeet-wrap" class="pointer-events-none absolute -right-40 top-4 -z-10 w-[26rem] opacity-50 sm:-right-32 sm:w-[34rem] md:opacity-70 lg:-right-16 lg:-top-6 lg:w-[48rem] lg:opacity-100" aria-hidden="true">
+        <div id="planeet-zweef">
+          <div id="planeet" class="relative">
+            <img src="img/planeet.webp" alt="" width="1400" height="1400" class="w-full" fetchpriority="high">
+            <svg class="absolute inset-0 size-full" viewBox="0 0 1400 1400" overflow="visible" fill="none">
+              <defs>
+                <filter id="gloed" x="-200%" y="-200%" width="500%" height="500%">
+                  <feGaussianBlur stdDeviation="10" result="wazig"/>
+                  <feMerge><feMergeNode in="wazig"/><feMergeNode in="wazig"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <radialGradient id="maan-vlak" cx="0.35" cy="0.35" r="0.75">
+                  <stop offset="0" stop-color="#9db6ff"/>
+                  <stop offset="0.45" stop-color="#2f56d0"/>
+                  <stop offset="1" stop-color="#050a1c"/>
+                </radialGradient>
+              </defs>
+              <g transform="rotate(-24 700 700)">
+                <ellipse class="baan" cx="700" cy="700" rx="760" ry="170" stroke="#6f93ff" stroke-opacity="0.35" stroke-width="1.5"/>
+                <ellipse id="maan-baan" class="baan" cx="700" cy="700" rx="960" ry="240" stroke="#8aa6ff" stroke-opacity="0.65" stroke-width="2"/>
+                <g id="maan" transform="translate(1317 516)">
+                  <circle r="30" fill="#3d6bf5" opacity="0.35" filter="url(#gloed)"/>
+                  <circle r="22" fill="url(#maan-vlak)" stroke="#a9bfff" stroke-opacity="0.7" stroke-width="1.5"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verticaal zijlabel -->
+      <div id="explore" class="absolute right-6 top-[22rem] hidden flex-col items-center gap-3 lg:flex" aria-hidden="true">
+        <span class="vertical-label">Explore</span>
+        <span class="size-1.5 rounded-full border border-dust"></span>
+        <span class="h-16 w-px bg-white/30"></span>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-4 pb-16 pt-16 lg:px-8 lg:pb-20 lg:pt-24">
+        <p id="hero-eyebrow" class="inline-flex items-center gap-3 rounded-full border border-white/10 bg-void/60 px-4 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-star/80">
+          <span class="size-1.5 rounded-full border-2 border-nebula" aria-hidden="true"></span>
+          Full-Stack Developer
+        </p>
+        <h1 id="home-titel" class="mt-6 font-display text-6xl font-semibold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+          <span class="block" data-regel>Build. Code.</span>
+          <span class="block text-nebula" data-regel>Innovate.</span>
+          <span class="sr-only"> Jan Balaj, Full-Stack Developer</span>
+        </h1>
+        <p id="hero-tekst" class="mt-7 max-w-sm text-base leading-relaxed text-star/85">
+          Turning ideas into exceptional web experiences with modern technologies.
+        </p>
+
+        <div id="hero-scroll" class="mt-10 flex items-center gap-4">
+          <a href="#about" class="btn-round size-11" aria-label="Scroll to About">
+            <i id="scroll-pijl" class="bi bi-arrow-down" aria-hidden="true"></i>
+          </a>
+          <span class="text-xs text-dust">Scroll to explore</span>
+        </div>
+
+        <p id="hero-teller" class="mt-16 flex items-center gap-3 text-xs text-dust lg:mt-20" aria-hidden="true">
+          <span class="text-star"><span id="sectie-teller">01</span> / <span id="sectie-totaal">06</span></span>
+          <span class="h-px w-10 bg-white/30"></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="about" aria-labelledby="about-titel" class="relative">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
+        <!-- Foto in kader met hoekkruisjes -->
+        <figure id="about-foto" class="relative mx-4 lg:col-span-5 lg:mx-0">
+          <span class="pointer-events-none absolute -left-8 -right-8 top-0 h-px bg-white/15" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -left-8 -right-8 bottom-0 h-px bg-white/15" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-8 -top-8 left-0 w-px bg-white/15" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-8 -top-8 right-0 w-px bg-white/15" aria-hidden="true"></span>
+          <img src="img/about.webp" alt="A blue planet rising over a dark, rocky horizon" width="1000" height="700" loading="lazy" class="aspect-[10/7] w-full object-cover">
+          <span class="frame-corner -left-[0.32rem] -top-[0.55rem]" aria-hidden="true">+</span>
+          <span class="frame-corner -right-[0.32rem] -top-[0.55rem]" aria-hidden="true">+</span>
+          <span class="frame-corner -bottom-[0.5rem] -left-[0.32rem]" aria-hidden="true">+</span>
+          <span class="frame-corner -bottom-[0.5rem] -right-[0.32rem]" aria-hidden="true">+</span>
+        </figure>
+
+        <div class="lg:col-span-4 lg:pl-6">
+          <p class="eyebrow" data-reveal>About me</p>
+          <h2 id="about-titel" class="h2 mt-5 text-3xl lg:text-4xl" data-reveal>A passionate<br>Full-Stack <span class="text-nebula">Developer.</span></h2>
+          <p id="bio" class="lead mt-5" data-reveal></p>
+          <a href="#experience" class="btn-pill mt-7" data-reveal>Learn more about me <i class="bi bi-arrow-up-right text-xs" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="border-white/15 lg:col-span-3 lg:border-l lg:pl-12">
+          <h3 class="sr-only">In numbers</h3>
+          <ul id="stats" class="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECH STACK -->
+    <section id="skills" aria-labelledby="skills-titel" class="relative isolate">
+      <img id="boog" src="img/boog.webp" alt="" width="1800" height="700" loading="lazy" aria-hidden="true"
+        class="pointer-events-none absolute -right-72 top-10 -z-10 w-[56rem] max-w-none opacity-35 lg:-right-48 lg:-top-10 lg:w-[76rem] lg:opacity-45">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+        <div class="lg:col-span-4">
+          <p class="eyebrow" data-reveal>Tech stack</p>
+          <h2 id="skills-titel" class="h2 mt-5 text-3xl lg:text-4xl" data-reveal>Technologies<br><span class="text-nebula">I work with.</span></h2>
+          <p class="lead mt-5 max-w-xs" data-reveal>A modern stack to build fast, scalable and well-typed web applications.</p>
+          <button id="skills-knop" type="button" class="btn-pill mt-7" aria-expanded="false" aria-controls="skills-paneel" data-reveal>
+            <span id="skills-knop-tekst">View all skills</span> <i class="bi bi-arrow-up-right text-xs" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <ul id="tegels" class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:col-span-8 lg:grid-cols-6 lg:gap-4">
+          <li id="tegel-meer" class="tile">
+            <i class="bi bi-three-dots text-2xl text-star" aria-hidden="true"></i>
+            <span>and more…</span>
+          </li>
+        </ul>
+
+        <div id="skills-paneel" class="rounded-2xl border border-white/10 bg-void/80 p-6 backdrop-blur-sm lg:col-span-12 lg:p-8" hidden>
+          <h3 class="font-display text-lg text-star">All skills</h3>
+          <dl id="alle-skills" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS -->
+    <section id="projects" aria-labelledby="projects-titel" class="relative">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+        <div class="lg:col-span-3">
+          <p class="eyebrow" data-reveal>Selected work</p>
+          <h2 id="projects-titel" class="h2 mt-5 text-3xl lg:text-4xl" data-reveal>Featured<br><span class="text-nebula">Projects.</span></h2>
+          <p class="lead mt-5 max-w-xs" data-reveal>A showcase of my work, from course projects to small web apps.</p>
+          <a data-link="projecten" href="#" target="_blank" rel="noopener" class="btn-pill mt-7" data-reveal>View all projects <i class="bi bi-arrow-up-right text-xs" aria-hidden="true"></i></a>
+        </div>
+
+        <div id="projecten-carrousel" class="project-kaarten flex items-center gap-4 lg:col-span-9" role="region" aria-roledescription="carousel" aria-label="Projects" tabindex="0">
+          <button id="project-vorige" type="button" class="btn-round hidden sm:grid" aria-label="Previous project">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div class="min-w-0 flex-1">
+            <div id="projecten-venster" class="-mx-2 overflow-hidden">
+              <ul id="project-spoor" class="flex"></ul>
+            </div>
+          </div>
+          <div class="flex flex-col items-center gap-6">
+            <button id="project-volgende" type="button" class="btn-round" aria-label="Next project">
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <p class="-mt-6 flex items-center justify-end gap-3 text-xs text-dust lg:col-span-12" aria-live="polite">
+          <span class="sr-only">Position</span>
+          <span id="project-teller" class="tracking-wider">01 — 01</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE -->
+    <section id="experience" aria-labelledby="experience-titel" class="relative isolate">
+      <svg id="ring-planeet" class="pointer-events-none absolute -right-24 top-4 -z-10 hidden w-[34rem] md:block lg:right-0" viewBox="0 0 600 420" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="ring-bol" cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stop-color="#4f7bff"/>
+            <stop offset="0.35" stop-color="#1a338c"/>
+            <stop offset="1" stop-color="#03061a"/>
+          </radialGradient>
+          <filter id="ring-gloed" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6"/>
+          </filter>
+        </defs>
+        <g transform="rotate(-28 360 240)">
+          <!-- achterste helft van de ring -->
+          <path d="M100 240 A260 70 0 0 1 620 240" stroke="#3d6bf5" stroke-opacity="0.35" stroke-width="14" filter="url(#ring-gloed)"/>
+          <path d="M100 240 A260 70 0 0 1 620 240" stroke="#6f93ff" stroke-opacity="0.6" stroke-width="2"/>
+          <path d="M60 240 A300 95 0 0 1 660 240" stroke="#6f93ff" stroke-opacity="0.25" stroke-width="1"/>
+        </g>
+        <circle cx="360" cy="240" r="62" fill="#3d6bf5" opacity="0.35" filter="url(#ring-gloed)"/>
+        <circle cx="360" cy="240" r="58" fill="url(#ring-bol)" stroke="#8aa6ff" stroke-opacity="0.6"/>
+        <g transform="rotate(-28 360 240)">
+          <!-- voorste helft, over de planeet -->
+          <path d="M100 240 A260 70 0 0 0 620 240" stroke="#3d6bf5" stroke-opacity="0.45" stroke-width="14" filter="url(#ring-gloed)"/>
+          <path d="M100 240 A260 70 0 0 0 620 240" stroke="#9db6ff" stroke-opacity="0.85" stroke-width="2.5"/>
+          <path d="M60 240 A300 95 0 0 0 660 240" stroke="#6f93ff" stroke-opacity="0.3" stroke-width="1"/>
+        </g>
+      </svg>
+
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+        <div class="lg:col-span-4">
+          <p class="eyebrow" data-reveal>Experience</p>
+          <h2 id="experience-titel" class="h2 mt-5 text-3xl lg:text-4xl" data-reveal>My <span class="text-nebula">Journey.</span></h2>
+          <p class="lead mt-5 max-w-xs" data-reveal>From psychology to full-stack development: here's a look at my background.</p>
+          <a data-link="cv" href="#" target="_blank" rel="noopener" class="btn-pill mt-7" data-reveal>View my CV <i class="bi bi-arrow-up-right text-xs" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="relative lg:col-span-5 lg:col-start-6">
+          <span id="tijdlijn-lijn" class="absolute bottom-2 left-[0.28rem] top-2 w-px bg-white/15" aria-hidden="true"></span>
+          <ol id="tijdlijn" class="relative"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA -->
+    <section id="contact" aria-labelledby="contact-titel" class="relative">
+      <div class="mx-auto max-w-6xl px-4 py-16 lg:px-8 lg:py-20">
+        <div id="cta-kader" class="relative flex flex-col gap-8 overflow-hidden rounded-2xl border border-white/10 bg-void/60 p-8 backdrop-blur-sm md:flex-row md:items-center md:justify-between lg:px-12 lg:py-10">
+          <span class="pointer-events-none absolute -bottom-px left-1/4 h-px w-1/2 bg-nebula/70 shadow-[0_0_24px_4px_rgb(61_107_245/0.6)]" aria-hidden="true"></span>
+          <span class="frame-corner right-6 top-5" aria-hidden="true">+</span>
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2 id="contact-titel" class="mt-4 font-display text-2xl font-medium tracking-tight text-star sm:text-3xl lg:text-4xl">
+              Let's create something <span class="text-nebula">great</span> together.
+            </h2>
+            <p class="mt-3 text-sm text-dust">Have a project in mind or just want to say hi? Feel free to contact me!</p>
+          </div>
+          <a data-link="email" href="#" class="btn-pill shrink-0 self-start px-6 py-3 md:self-center">Contact me <i class="bi bi-arrow-up-right text-xs" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="border-t border-white/5">
+    <div class="mx-auto max-w-6xl px-4 py-10 lg:px-8">
+      <div class="flex flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
+        <div class="flex items-center gap-6">
+          <a href="#home" class="rounded font-display text-2xl font-semibold tracking-tight focus:outline-none focus:ring-2 focus:ring-nebula" aria-label="Jan Balaj, back to top">JB</a>
+          <span class="text-xs text-dust">Full-Stack Developer</span>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="flex flex-wrap justify-center gap-x-7 gap-y-2 text-xs">
+            <li><a class="nav-link" data-nav="home" href="#home">Home</a></li>
+            <li><a class="nav-link" data-nav="projects" href="#projects">Projects</a></li>
+            <li><a class="nav-link" data-nav="about" href="#about">About</a></li>
+            <li><a class="nav-link" data-nav="experience" href="#experience">Experience</a></li>
+            <li><a class="nav-link" data-nav="contact" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <ul class="flex items-center gap-5 text-lg">
+          <li><a data-link="github" href="#" target="_blank" rel="noopener" class="nav-link" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+          <li><a data-link="linkedin" href="#" target="_blank" rel="noopener" class="nav-link" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          <li><a data-link="email" href="#" class="nav-link" aria-label="Email"><i class="bi bi-envelope" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+      <div class="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-[0.7rem] text-dust sm:flex-row">
+        <p>© <span id="jaar">2026</span> JB. All rights reserved.</p>
+        <p>Built with passion. Powered by code.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

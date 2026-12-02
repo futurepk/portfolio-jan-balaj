@@ -1,0 +1,5 @@
+node_modules/
+# js/ wordt door tsc gemaakt: lokaal met `npm run watch`, online door GitHub Actions
+js/
+.DS_Store
+Thumbs.db
