@@ -49,13 +49,28 @@ export const ALLE_SKILLS = [
   { groep: "Tooling", items: ["VS Code", "Chrome DevTools", "React Developer Tools", "axe DevTools", "Prettier", "oxlint"] },
 ] as const satisfies readonly SkillGroep[];
 
-// Projecten uit github.com/futurepk. De beelden zijn voorlopige covers:
-// vervang ze door screenshots (1600×1200, .webp) met dezelfde bestandsnaam.
+// Projecten. FMAB en Moniva hebben echte screenshots; de andere covers zijn
+// voorlopig: vervang ze door screenshots (1600×1200, .webp) met dezelfde bestandsnaam.
 export const PROJECTEN = [
+  {
+    titel: "FMA: Brotherhood",
+    soort: "Website",
+    uitleg: "Fullmetal Alchemist: Brotherhood — a cinematic fan tribute site with series, characters, world, gallery, blog and shop pages.",
+    link: "https://syntrawestcloud.be/fullstack/2026/jan/fmab/",
+    beeld: "fmab",
+  },
+  {
+    titel: "Moniva",
+    soort: "Web App",
+    uitleg: "A budget planner for students and starters that shows what you can still safely spend this month.",
+    link: "https://moniva-budgetplanner.netlify.app",
+    beeld: "moniva",
+  },
   {
     titel: "Coffee Bootstrap",
     soort: "Web Design",
     uitleg: "A coffee website built with Bootstrap.",
+    link: "https://github.com/futurepk/coffeebootstrap",
     github: "https://github.com/futurepk/coffeebootstrap",
     beeld: "koffie",
   },
@@ -63,6 +78,7 @@ export const PROJECTEN = [
     titel: "Nike Air Force",
     soort: "Product Page",
     uitleg: "A product page built during the Bootstrap 5 course.",
+    link: "https://github.com/futurepk/nikeairforce",
     github: "https://github.com/futurepk/nikeairforce",
     beeld: "sneaker",
   },
@@ -70,6 +86,7 @@ export const PROJECTEN = [
     titel: "Budget Planner",
     soort: "Web App",
     uitleg: "A budget planner built during Hell Week.",
+    link: "https://github.com/futurepk/budgetPlannerHellWeek",
     github: "https://github.com/futurepk/budgetPlannerHellWeek",
     beeld: "budget",
   },
@@ -77,8 +94,8 @@ export const PROJECTEN = [
     titel: "This Portfolio",
     soort: "Landing Page",
     uitleg: "TypeScript, Tailwind CSS and GSAP, deployed with GitHub Actions.",
+    link: "https://futurepk.github.io/portfolio-jan-balaj/",
     github: "https://github.com/futurepk/portfolio-jan-balaj",
-    url: "https://futurepk.github.io/portfolio-jan-balaj/",
     beeld: "portfolio",
   },
 ] as const satisfies readonly Project[];

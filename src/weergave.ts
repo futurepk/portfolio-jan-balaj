@@ -74,7 +74,7 @@ function maakProjectkaart(project: Project): HTMLElement {
   );
 
   const link = document.createElement("a");
-  link.href = project.url ?? project.github;
+  link.href = project.link;
   link.target = "_blank";
   link.rel = "noopener";
   link.className = "btn-round";

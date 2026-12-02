@@ -26,15 +26,16 @@ export interface SkillGroep {
   readonly items: readonly string[];
 }
 
-export type ProjectSoort = "Web Design" | "Web App" | "Landing Page" | "Product Page";
+export type ProjectSoort = "Website" | "Web Design" | "Web App" | "Landing Page" | "Product Page";
 
 export interface Project {
   readonly titel: string;
   readonly soort: ProjectSoort;
   readonly uitleg: string;
-  readonly github: string;
-  /** live versie; optioneel, want niet elk project staat online */
-  readonly url?: string;
+  /** waar de ronde pijlknop naartoe gaat: de live site, of anders de repo */
+  readonly link: string;
+  /** optioneel: niet elke repo is publiek */
+  readonly github?: string;
   /** bestandsnaam in img/projecten/ */
   readonly beeld: string;
 }
