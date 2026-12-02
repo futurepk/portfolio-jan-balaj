@@ -28,6 +28,12 @@ Waarom zo: de klasse kent alleen getallen (`#index`, `#aantal`, `#zichtbaar`). H
 **Swipen met touch-events.** Probleem: pointer-events worden geannuleerd (`pointercancel`) zodra de browser zelf begint te scrollen.
 Waarom zo: `touchstart`/`touchend` met `changedTouches[0]?.clientX`. Het `?.` is nodig door `noUncheckedIndexedAccess`.
 
+**De hele projectkaart is één link.** Probleem: alleen het kleine rondje was klikbaar, en een knop in een link mag niet.
+Waarom zo: de `<a>` omvat de hele kaart en de pijl is versiering (`aria-hidden`). `draggable = false` zorgt dat swipen niet de link meesleept.
+
+**Alle skills in een `<dialog>`.** Probleem: 11 tegels tonen maar een deel van wat er in het CV staat.
+Waarom zo: "and more…" en "View all skills" openen hetzelfde venster. `showModal()` geeft gratis: focus in het venster, Escape om te sluiten, en de pagina erachter is onbereikbaar. `::backdrop` heeft geen variant in mijn lijst, dus gewone CSS in een component.
+
 ## Animaties (GSAP)
 
 **Alles in `gsap.matchMedia()`.** Probleem: beweging kan mensen misselijk maken.

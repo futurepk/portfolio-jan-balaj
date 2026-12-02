@@ -189,19 +189,29 @@ export function startCta(): void {
   });
 }
 
-// "View all skills" klapt de volledige lijst uit het CV open.
-export function startSkillsKnop(): void {
-  const knop = vind("skills-knop");
-  const paneel = vind("skills-paneel");
+// "and more…" en "View all skills" openen een venster met alle skills uit het CV.
+// Een <dialog> met showModal() geeft gratis: focus in het venster, Escape om te sluiten,
+// en de rest van de pagina is onbereikbaar zolang het open is.
+export function startSkillsVenster(): void {
+  const venster = vind("skills-venster");
+  if (!(venster instanceof HTMLDialogElement)) throw new Error("#skills-venster moet een <dialog> zijn");
+  const inhoud = vind("skills-venster-inhoud");
   const beweging = window.matchMedia(BEWEGING_MAG);
-  knop.addEventListener("click", () => {
-    const open = knop.getAttribute("aria-expanded") !== "true";
-    knop.setAttribute("aria-expanded", String(open));
-    paneel.toggleAttribute("hidden", !open);
-    vind("skills-knop-tekst").textContent = open ? "Hide all skills" : "View all skills";
-    if (open && beweging.matches) {
-      gsap.from(paneel.querySelectorAll("dl > div"), { y: 16, opacity: 0, stagger: 0.04, duration: 0.5, ease: "power2.out" });
+
+  const open = (): void => {
+    venster.showModal();
+    if (beweging.matches) {
+      gsap.timeline({ defaults: { ease: "power3.out" } })
+        .from(inhoud, { y: 24, opacity: 0, scale: 0.98, duration: 0.45 })
+        .from(alle("dl > div", inhoud), { y: 14, opacity: 0, stagger: 0.03, duration: 0.4 }, "-=0.2");
     }
-    ScrollTrigger.refresh();
+  };
+
+  vind("tegel-meer").addEventListener("click", open);
+  vind("skills-knop").addEventListener("click", open);
+  vind("skills-sluit").addEventListener("click", () => venster.close());
+  // Klik naast het venster (op de donkere achtergrond) sluit het ook.
+  venster.addEventListener("click", (event) => {
+    if (event.target === venster) venster.close();
   });
 }

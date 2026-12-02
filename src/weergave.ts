@@ -53,8 +53,15 @@ function maakSkillGroep(groep: SkillGroep): HTMLElement {
 }
 
 function maakProjectkaart(project: Project): HTMLElement {
-  const item = maak("li", "w-full shrink-0 px-2 md:w-1/2 lg:w-1/3");
-  const kaart = maak("article", "group h-full overflow-hidden rounded-xl border border-white/10 bg-void/80 transition duration-300 hover:-translate-y-1 hover:border-nebula/50");
+  const item = maak("li", "w-full shrink-0 px-2 py-1 md:w-1/2 lg:w-1/3");
+  // De hele kaart is één link: een groter klikvlak, en geen geneste knoppen in een link.
+  const kaart = document.createElement("a");
+  kaart.href = project.link;
+  kaart.target = "_blank";
+  kaart.rel = "noopener";
+  kaart.title = project.uitleg;
+  kaart.draggable = false; // anders sleept de browser de link mee bij het swipen met een muis
+  kaart.className = "group block h-full overflow-hidden rounded-xl border border-white/10 bg-void/80 transition duration-300 hover:-translate-y-1 hover:border-nebula/50 focus:outline-none focus:ring-2 focus:ring-nebula-light";
 
   const beeld = document.createElement("img");
   beeld.src = `img/projecten/${project.beeld}.webp`;
@@ -70,20 +77,16 @@ function maakProjectkaart(project: Project): HTMLElement {
   tekst.append(
     maak("h3", "font-display text-sm text-star", project.titel),
     maak("p", "mt-0.5 text-xs text-dust", project.soort),
-    maak("p", "sr-only", project.uitleg),
+    maak("p", "sr-only", `${project.uitleg} (opens in a new tab)`),
   );
 
-  const link = document.createElement("a");
-  link.href = project.link;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.className = "btn-round";
-  link.setAttribute("aria-label", `Open ${project.titel}`);
-  link.title = project.uitleg;
-  link.append(maak("i", "bi bi-arrow-up-right transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"));
+  // De pijl is nu versiering: de link is de kaart zelf.
+  const pijl = maak("span", "btn-round group-hover:border-nebula group-hover:bg-nebula/20");
+  pijl.setAttribute("aria-hidden", "true");
+  pijl.append(maak("i", "bi bi-arrow-up-right transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"));
 
   const balk = maak("div", "flex items-center justify-between gap-3 p-4");
-  balk.append(tekst, link);
+  balk.append(tekst, pijl);
   kaart.append(beeldKader, balk);
   item.append(kaart);
   return item;
@@ -131,7 +134,7 @@ function zetLinks(): void {
 export function toonAlles(): void {
   vind("stats").replaceChildren(...STATS.map(maakStat));
 
-  const meer = vind("tegel-meer");
+  const meer = vind("tegel-meer-item");
   vind("tegels").replaceChildren(...SKILLS.map(maakTegel), meer);
   vind("alle-skills").replaceChildren(...ALLE_SKILLS.map(maakSkillGroep));
 
