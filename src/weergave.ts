@@ -73,7 +73,7 @@ function maakProjectkaart(project: Project): HTMLElement {
 function maakBinnenkortKaart(): HTMLElement {
   const kaart = maak("div", "flex h-full flex-col overflow-hidden rounded-xl border border-dashed border-white/15 bg-void/60");
 
-  const vlak = maak("div", "relative grid aspect-4/3 w-full place-items-center border-b border-dashed border-white/10 bg-orbit/40");
+  const vlak = maak("div", "relative grid aspect-16/10 w-full place-items-center border-b border-dashed border-white/10 bg-orbit/40");
   const midden = maak("div", "flex flex-col items-center gap-3 text-center");
   const raket = maak("span", "grid size-14 place-items-center rounded-full border border-nebula/50 bg-nebula/10 text-xl text-nebula-light shadow-[0_0_24px_rgb(61_107_245/0.35)]");
   raket.dataset.binnenkort = "";
@@ -111,9 +111,9 @@ function maakProjectLink(project: AfgewerktProject): HTMLElement {
   beeld.src = `img/projecten/${project.beeld}.webp`;
   beeld.alt = `Cover image for ${project.titel}`;
   beeld.width = 1600;
-  beeld.height = 1200;
+  beeld.height = 1000;
   beeld.loading = "lazy";
-  beeld.className = "aspect-4/3 w-full object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100";
+  beeld.className = "aspect-16/10 w-full object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100";
   const beeldKader = maak("div", "overflow-hidden");
   beeldKader.append(beeld);
 

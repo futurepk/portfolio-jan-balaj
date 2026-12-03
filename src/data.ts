@@ -50,7 +50,7 @@ export const ALLE_SKILLS = [
 ] as const satisfies readonly SkillGroep[];
 
 // Projecten. FMAB en Moniva hebben echte screenshots; de andere covers zijn
-// voorlopig: vervang ze door screenshots (1600×1200, .webp) met dezelfde bestandsnaam.
+// voorlopig: vervang ze door screenshots (1600×1000, .webp) met dezelfde bestandsnaam.
 // Is een project klaar? Vervang een { status: "binnenkort" } door een volledig project.
 export const PROJECTEN = [
   {
