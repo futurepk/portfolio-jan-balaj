@@ -86,6 +86,12 @@
       .lead {
         @apply text-sm leading-relaxed text-dust lg:text-base;
       }
+
+      /* De boog-afbeelding stopt onderaan met een harde rand. Een masker laat ze
+         zacht uitlopen; Tailwind heeft daar geen klasse voor, dus gewone CSS. */
+      .boog-vervaag {
+        mask-image: linear-gradient(to bottom, #000 45%, transparent 95%);
+      }
     }
   </style>
 </head>
@@ -214,7 +220,7 @@
 
     <!-- 2. ABOUT -->
     <section id="about" aria-labelledby="about-titel" class="relative">
-      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
         <!-- Foto in kader met hoekkruisjes -->
         <figure id="about-foto" class="relative mx-4 lg:col-span-5 lg:mx-0">
           <span class="pointer-events-none absolute -left-8 -right-8 top-0 h-px bg-white/15" data-kader="x" aria-hidden="true"></span>
@@ -245,8 +251,8 @@
     <!-- 3. TECH STACK -->
     <section id="skills" aria-labelledby="skills-titel" class="relative isolate">
       <img id="boog" src="img/boog.webp" alt="" width="1800" height="700" loading="lazy" aria-hidden="true"
-        class="pointer-events-none absolute -right-72 top-10 -z-10 w-[56rem] max-w-none opacity-35 lg:-right-48 lg:-top-10 lg:w-[76rem] lg:opacity-45">
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+        class="boog-vervaag pointer-events-none absolute -right-72 top-10 -z-10 w-[56rem] max-w-none opacity-35 lg:-right-48 lg:-top-10 lg:w-[76rem] lg:opacity-45">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
         <div class="lg:col-span-4">
           <p class="eyebrow" data-reveal>Tech stack</p>
           <h2 id="skills-titel" class="h2 mt-5 text-3xl lg:text-4xl" data-reveal>Technologies<br><span class="text-nebula">I work with.</span></h2>
@@ -270,7 +276,7 @@
 
     <!-- 4. PROJECTS -->
     <section id="projects" aria-labelledby="projects-titel" class="relative">
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
         <div class="lg:col-span-3">
           <p class="eyebrow" data-reveal>Selected work</p>
           <h2 id="projects-titel" class="h2 mt-5 text-3xl lg:text-4xl" data-reveal>Featured<br><span class="text-nebula">Projects.</span></h2>
@@ -332,7 +338,7 @@
       </svg>
       </div>
 
-      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
         <div class="lg:col-span-4">
           <p class="eyebrow" data-reveal>Experience</p>
           <h2 id="experience-titel" class="h2 mt-5 text-3xl lg:text-4xl" data-reveal>My <span class="text-nebula">Journey.</span></h2>
