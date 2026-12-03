@@ -39,8 +39,9 @@
       }
 
       .btn-pill {
-        /* Lichter blauw (nebula-light) met een zachte gloed, zoals de bolletjes en banen elders op de site. */
-        @apply inline-flex items-center gap-2 rounded-full border border-nebula-light/70 bg-nebula/15 px-5 py-2 text-sm text-star shadow-[0_0_16px_rgb(61_107_245/0.25)] transition duration-300 hover:border-nebula-light hover:bg-nebula-light/25 hover:text-white hover:shadow-[0_0_28px_rgb(111_147_255/0.55)] focus:outline-none focus:ring-2 focus:ring-nebula-light;
+        /* Gevulde blauwe knop met witte tekst en gloed; bij hover feller blauw.
+           Geen transition op opacity/transform: die zou vechten met de GSAP-reveal. */
+        @apply inline-flex items-center gap-2 rounded-full border border-nebula-light bg-nebula px-5 py-2 text-sm font-semibold text-white shadow-[0_0_20px_rgb(61_107_245/0.6)] transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-white/70 hover:bg-nebula-light hover:shadow-[0_0_34px_rgb(111_147_255/0.85)] focus:outline-none focus:ring-2 focus:ring-white;
       }
 
       .btn-round {
