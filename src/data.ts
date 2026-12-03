@@ -74,15 +74,6 @@ export const PROJECTEN = [
   { status: "binnenkort" },
   {
     status: "klaar",
-    titel: "Budget Planner",
-    soort: "Web App",
-    uitleg: "A budget planner built during Hell Week.",
-    link: "https://github.com/futurepk/budgetPlannerHellWeek",
-    github: "https://github.com/futurepk/budgetPlannerHellWeek",
-    beeld: "budget",
-  },
-  {
-    status: "klaar",
     titel: "This Portfolio",
     soort: "Landing Page",
     uitleg: "TypeScript, Tailwind CSS and GSAP, deployed with GitHub Actions.",
