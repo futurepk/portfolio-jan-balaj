@@ -39,7 +39,8 @@
       }
 
       .btn-pill {
-        @apply inline-flex items-center gap-2 rounded-full border border-nebula/60 px-5 py-2 text-sm text-star transition duration-300 hover:border-nebula hover:bg-nebula hover:shadow-[0_0_24px_rgb(61_107_245/0.45)] focus:outline-none focus:ring-2 focus:ring-nebula-light;
+        /* Lichter blauw (nebula-light) met een zachte gloed, zoals de bolletjes en banen elders op de site. */
+        @apply inline-flex items-center gap-2 rounded-full border border-nebula-light/70 bg-nebula/15 px-5 py-2 text-sm text-star shadow-[0_0_16px_rgb(61_107_245/0.25)] transition duration-300 hover:border-nebula-light hover:bg-nebula-light/25 hover:text-white hover:shadow-[0_0_28px_rgb(111_147_255/0.55)] focus:outline-none focus:ring-2 focus:ring-nebula-light;
       }
 
       .btn-round {
