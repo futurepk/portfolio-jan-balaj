@@ -72,15 +72,6 @@ export const PROJECTEN = [
   // Nog niet afgewerkt: tonen als "Coming soon" tot ze klaar zijn.
   { status: "binnenkort" },
   { status: "binnenkort" },
-  {
-    status: "klaar",
-    titel: "This Portfolio",
-    soort: "Landing Page",
-    uitleg: "TypeScript, Tailwind CSS and GSAP, deployed with GitHub Actions.",
-    link: "https://futurepk.github.io/portfolio-jan-balaj/",
-    github: "https://github.com/futurepk/portfolio-jan-balaj",
-    beeld: "portfolio",
-  },
 ] as const satisfies readonly Project[];
 
 export const ERVARING = [
