@@ -2,7 +2,7 @@
 // containers: zo staat de inhoud op één plek en blijft de HTML kort.
 import { ALLE_SKILLS, ERVARING, LINKS, PROFIEL, PROJECTEN, SKILLS, STATS } from "./data.ts";
 import { alle, maak, vind } from "./dom.ts";
-import type { Ervaring, Project, Skill, SkillGroep, Stat } from "./types.ts";
+import type { AfgewerktProject, Ervaring, Project, Skill, SkillGroep, Stat } from "./types.ts";
 
 function maakStat(stat: Stat): HTMLElement {
   const item = maak("li", "py-5 lg:py-6");
@@ -54,6 +54,50 @@ function maakSkillGroep(groep: SkillGroep): HTMLElement {
 
 function maakProjectkaart(project: Project): HTMLElement {
   const item = maak("li", "w-full shrink-0 px-2 py-1 md:w-1/2 lg:w-1/3");
+  switch (project.status) {
+    case "klaar":
+      item.append(maakProjectLink(project));
+      break;
+    case "binnenkort":
+      item.append(maakBinnenkortKaart());
+      break;
+    default: {
+      const nooit: never = project;
+      throw new Error(`Onbekende projectstatus: ${JSON.stringify(nooit)}`);
+    }
+  }
+  return item;
+}
+
+// Een project in de maak: zelfde vorm als een gewone kaart, maar geen link.
+function maakBinnenkortKaart(): HTMLElement {
+  const kaart = maak("div", "flex h-full flex-col overflow-hidden rounded-xl border border-dashed border-white/15 bg-void/60");
+
+  const vlak = maak("div", "relative grid aspect-4/3 w-full place-items-center border-b border-dashed border-white/10 bg-orbit/40");
+  const midden = maak("div", "flex flex-col items-center gap-3 text-center");
+  const raket = maak("span", "grid size-14 place-items-center rounded-full border border-nebula/50 bg-nebula/10 text-xl text-nebula-light shadow-[0_0_24px_rgb(61_107_245/0.35)]");
+  raket.dataset.binnenkort = "";
+  raket.setAttribute("aria-hidden", "true");
+  raket.append(maak("i", "bi bi-rocket-takeoff"));
+  midden.append(raket, maak("p", "eyebrow", "Stay tuned"));
+  vlak.append(midden);
+
+  const tekst = maak("div", "min-w-0");
+  tekst.append(
+    maak("h3", "font-display text-sm text-star", "Coming soon"),
+    maak("p", "mt-0.5 text-xs text-dust", "Currently in progress"),
+  );
+  const klok = maak("span", "grid size-10 shrink-0 place-items-center rounded-full border border-white/10 text-dust");
+  klok.setAttribute("aria-hidden", "true");
+  klok.append(maak("i", "bi bi-hourglass-split"));
+
+  const balk = maak("div", "flex items-center justify-between gap-3 p-4");
+  balk.append(tekst, klok);
+  kaart.append(vlak, balk);
+  return kaart;
+}
+
+function maakProjectLink(project: AfgewerktProject): HTMLElement {
   // De hele kaart is één link: een groter klikvlak, en geen geneste knoppen in een link.
   const kaart = document.createElement("a");
   kaart.href = project.link;
@@ -88,8 +132,7 @@ function maakProjectkaart(project: Project): HTMLElement {
   const balk = maak("div", "flex items-center justify-between gap-3 p-4");
   balk.append(tekst, pijl);
   kaart.append(beeldKader, balk);
-  item.append(kaart);
-  return item;
+  return kaart;
 }
 
 function maakTijdlijnItem(ervaring: Ervaring): HTMLElement {

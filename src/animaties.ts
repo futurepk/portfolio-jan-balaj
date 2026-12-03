@@ -33,7 +33,9 @@ export function startIntro(): void {
       .from("#explore", { opacity: 0, x: 20 }, "-=0.6")
       // Parallel met de tekst: planeet en banen.
       .from("#planeet", { scale: 0.92, opacity: 0, duration: 1.6 }, 0.2)
-      .to(banen, { strokeDashoffset: 0, duration: 2, stagger: 0.25, ease: "power2.inOut" }, 0.6)
+      // Elke baan bestaat uit twee helften (achter en voor de planeet): beide helften
+      // van dezelfde baan tegelijk tekenen, de buitenste baan iets later.
+      .to(banen, { strokeDashoffset: 0, duration: 2, stagger: (index) => (index % 2) * 0.25, ease: "power2.inOut" }, 0.6)
       .from("#maan", { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: 0.6 }, 1.8);
   });
 }
@@ -44,13 +46,20 @@ export function startPlaneet(): void {
     // zou een cirkel geven, en de baan is schuin en plat.
     const baan = vindSvg("maan-baan");
     const maan = vindSvg("maan");
+    // Twee lagen met dezelfde rotatie: één onder de planeet-afbeelding, één erboven.
+    const achter = vindSvg("baan-achter");
+    const voor = vindSvg("baan-voor");
     if (!isGeometrie(baan)) throw new Error("#maan-baan moet een SVG-vorm zijn");
     const lengte = baan.getTotalLength();
     const START = 0.86; // vertrekpunt rechtsboven de planeet, zoals in het ontwerp
+    const MIDDEN_Y = 700; // middelpunt van de baan: erboven = de verre kant
     const positie = { deel: 0 };
     const zetMaan = (): void => {
       const punt = baan.getPointAtLength(((positie.deel + START) % 1) * lengte);
       gsap.set(maan, { x: punt.x, y: punt.y });
+      // Op de verre helft van de baan schuift het maantje achter de planeet.
+      const laag = punt.y < MIDDEN_Y ? achter : voor;
+      if (maan.parentNode !== laag) laag.append(maan);
     };
     zetMaan();
     gsap.to(positie, { deel: 1, duration: 40, ease: "none", repeat: -1, onUpdate: zetMaan });
@@ -59,11 +68,26 @@ export function startPlaneet(): void {
     gsap.to("#scroll-pijl", { y: 6, duration: 0.8, yoyo: true, repeat: -1, ease: "sine.inOut" });
     gsap.to("#ring-planeet", { y: -10, rotation: 2, duration: 5, yoyo: true, repeat: -1, ease: "sine.inOut" });
 
-    // Parallax: de planeet blijft wat achter bij het scrollen.
+    // Parallax: de planeet blijft wat achter en krimpt een beetje bij het scrollen.
     gsap.to("#planeet-wrap", {
-      yPercent: 20,
+      yPercent: 25,
+      scale: 0.85,
       ease: "none",
       scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: true },
+    });
+    // De hero-tekst schuift weg en vervaagt terwijl je verder scrolt.
+    gsap.to("#hero-inhoud", {
+      y: -80,
+      opacity: 0.1,
+      ease: "none",
+      scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: true },
+    });
+    // De ringplaneet bij Experience drijft tegen de scrollrichting in.
+    gsap.fromTo("#ring-wrap", { yPercent: 25, rotation: 6 }, {
+      yPercent: -25,
+      rotation: -6,
+      ease: "none",
+      scrollTrigger: { trigger: "#experience", start: "top bottom", end: "bottom top", scrub: true },
     });
     gsap.from("#boog", {
       yPercent: 15,
@@ -88,19 +112,67 @@ export function startReveals(): void {
         scrollTrigger: { trigger: sectie, start: "top 80%", once: true },
       });
     }
-    gsap.from("#about-foto", {
+    // Foto: eerst tekenen de kaderlijnen zich, dan schuift het beeld open, dan de kruisjes.
+    gsap.timeline({
+      defaults: { ease: "power3.out" },
+      scrollTrigger: { trigger: "#about", start: "top 75%", once: true },
+    })
+      .from('[data-kader="x"]', { scaleX: 0, duration: 1, stagger: 0.1 })
+      .from('[data-kader="y"]', { scaleY: 0, duration: 1, stagger: 0.1 }, 0)
+      .fromTo(
+        "#about-beeld",
+        { clipPath: "inset(0% 100% 0% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power3.inOut", clearProps: "clipPath" },
+        0.2,
+      )
+      .from("#about-foto .frame-corner", { opacity: 0, scale: 0, rotation: -90, duration: 0.5, stagger: 0.08 }, 0.9);
+
+    gsap.from("#stats li", {
+      x: 30,
       opacity: 0,
-      scale: 0.96,
-      duration: 1.2,
+      duration: 0.8,
+      stagger: 0.15,
       ease: "power3.out",
-      scrollTrigger: { trigger: "#about", start: "top 80%", once: true },
+      scrollTrigger: { trigger: "#stats", start: "top 85%", once: true },
     });
+
     gsap.from(".project-kaarten", {
       x: 60,
       opacity: 0,
       duration: 1,
       ease: "power3.out",
       scrollTrigger: { trigger: "#projects", start: "top 75%", once: true },
+    });
+    // De kaarten zelf komen een voor een omhoog.
+    gsap.from("#project-spoor > li", {
+      y: 50,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      ease: "power3.out",
+      scrollTrigger: { trigger: "#projects", start: "top 75%", once: true },
+    });
+    // Het raketje op een "Coming soon"-kaart zweeft zachtjes.
+    gsap.to("[data-binnenkort]", { y: -6, rotation: -6, duration: 1.6, yoyo: true, repeat: -1, ease: "sine.inOut" });
+
+    gsap.from("footer > div > div", {
+      y: 24,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.15,
+      ease: "power3.out",
+      scrollTrigger: { trigger: "footer", start: "top 95%", once: true },
+    });
+  });
+}
+
+// Dunne blauwe lijn onder de header die meegroeit met hoe ver je gescrold hebt.
+export function startScrollBalk(): void {
+  alsBewegingMag(() => {
+    gsap.fromTo("#scroll-balk", { scaleX: 0, opacity: 1, transformOrigin: "left center" }, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: 0.3 },
     });
   });
 }
@@ -178,14 +250,13 @@ export function startTijdlijn(): void {
 
 export function startCta(): void {
   alsBewegingMag(() => {
-    gsap.from("#cta-kader", {
-      y: 40,
-      opacity: 0,
-      scale: 0.98,
-      duration: 1,
-      ease: "power3.out",
+    gsap.timeline({
+      defaults: { ease: "power3.out" },
       scrollTrigger: { trigger: "#contact", start: "top 85%", once: true },
-    });
+    })
+      .from("#cta-kader", { y: 40, opacity: 0, scale: 0.98, duration: 1 })
+      .from("#cta-kader > div > *", { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, 0.3)
+      .from("#cta-gloed", { scaleX: 0, opacity: 0, duration: 1.2 }, 0.5);
   });
 }
 

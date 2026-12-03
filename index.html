@@ -123,6 +123,9 @@
         <li class="pt-2"><a href="#contact" class="btn-pill">Let's talk <i class="bi bi-arrow-up-right text-xs" aria-hidden="true"></i></a></li>
       </ul>
     </nav>
+
+    <!-- Scrollvoortgang: GSAP schaalt deze lijn mee met de pagina (zonder beweging blijft ze onzichtbaar) -->
+    <span id="scroll-balk" class="pointer-events-none absolute bottom-0 left-0 h-px w-full bg-nebula opacity-0 shadow-[0_0_10px_rgb(61_107_245/0.9)]" aria-hidden="true"></span>
   </header>
 
   <!-- overflow-hidden op main: de planeet mag uit de rand lopen zonder horizontale scrollbalk -->
@@ -134,7 +137,7 @@
       <div id="planeet-wrap" class="pointer-events-none absolute -right-40 top-4 -z-10 w-[26rem] opacity-50 sm:-right-32 sm:w-[34rem] md:opacity-70 lg:-right-16 lg:-top-6 lg:w-[48rem] lg:opacity-100" aria-hidden="true">
         <div id="planeet-zweef">
           <div id="planeet" class="relative">
-            <img src="img/planeet.webp" alt="" width="1400" height="1400" class="w-full" fetchpriority="high">
+            <!-- Achterste laag: verre helft van de banen, en het maantje zolang het achter de planeet zit -->
             <svg class="absolute inset-0 size-full" viewBox="0 0 1400 1400" overflow="visible" fill="none">
               <defs>
                 <filter id="gloed" x="-200%" y="-200%" width="500%" height="500%">
@@ -147,13 +150,24 @@
                   <stop offset="1" stop-color="#050a1c"/>
                 </radialGradient>
               </defs>
-              <g transform="rotate(-24 700 700)">
-                <ellipse class="baan" cx="700" cy="700" rx="760" ry="170" stroke="#6f93ff" stroke-opacity="0.35" stroke-width="1.5"/>
-                <ellipse id="maan-baan" class="baan" cx="700" cy="700" rx="960" ry="240" stroke="#8aa6ff" stroke-opacity="0.65" stroke-width="2"/>
+              <g id="baan-achter" transform="rotate(-24 700 700)">
+                <path class="baan" d="M-60 700 A760 170 0 0 1 1460 700" stroke="#6f93ff" stroke-opacity="0.35" stroke-width="1.5"/>
+                <path class="baan" d="M-260 700 A960 240 0 0 1 1660 700" stroke="#8aa6ff" stroke-opacity="0.65" stroke-width="2"/>
+                <!-- Onzichtbare volledige baan: hierlangs beweegt het maantje. -->
+                <ellipse id="maan-baan" cx="700" cy="700" rx="960" ry="240" stroke="none"/>
                 <g id="maan" transform="translate(1317 516)">
                   <circle r="30" fill="#3d6bf5" opacity="0.35" filter="url(#gloed)"/>
                   <circle r="22" fill="url(#maan-vlak)" stroke="#a9bfff" stroke-opacity="0.7" stroke-width="1.5"/>
                 </g>
+              </g>
+            </svg>
+            <!-- relative: anders tekent de browser de absolute SVG hierboven over de planeet -->
+            <img src="img/planeet.webp" alt="" width="1400" height="1400" class="relative w-full" fetchpriority="high">
+            <!-- Voorste laag: nabije helft van de banen, over de planeet heen -->
+            <svg class="absolute inset-0 size-full" viewBox="0 0 1400 1400" overflow="visible" fill="none">
+              <g id="baan-voor" transform="rotate(-24 700 700)">
+                <path class="baan" d="M-60 700 A760 170 0 0 0 1460 700" stroke="#6f93ff" stroke-opacity="0.35" stroke-width="1.5"/>
+                <path class="baan" d="M-260 700 A960 240 0 0 0 1660 700" stroke="#8aa6ff" stroke-opacity="0.65" stroke-width="2"/>
               </g>
             </svg>
           </div>
@@ -167,7 +181,7 @@
         <span class="h-16 w-px bg-white/30"></span>
       </div>
 
-      <div class="mx-auto max-w-6xl px-4 pb-16 pt-16 lg:px-8 lg:pb-20 lg:pt-24">
+      <div id="hero-inhoud" class="mx-auto max-w-6xl px-4 pb-16 pt-16 lg:px-8 lg:pb-20 lg:pt-24">
         <p id="hero-eyebrow" class="inline-flex items-center gap-3 rounded-full border border-white/10 bg-void/60 px-4 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-star/80">
           <span class="size-1.5 rounded-full border-2 border-nebula" aria-hidden="true"></span>
           Full-Stack Developer
@@ -200,11 +214,11 @@
       <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
         <!-- Foto in kader met hoekkruisjes -->
         <figure id="about-foto" class="relative mx-4 lg:col-span-5 lg:mx-0">
-          <span class="pointer-events-none absolute -left-8 -right-8 top-0 h-px bg-white/15" aria-hidden="true"></span>
-          <span class="pointer-events-none absolute -left-8 -right-8 bottom-0 h-px bg-white/15" aria-hidden="true"></span>
-          <span class="pointer-events-none absolute -bottom-8 -top-8 left-0 w-px bg-white/15" aria-hidden="true"></span>
-          <span class="pointer-events-none absolute -bottom-8 -top-8 right-0 w-px bg-white/15" aria-hidden="true"></span>
-          <img src="img/about.webp" alt="A blue planet rising over a dark, rocky horizon" width="1000" height="700" loading="lazy" class="aspect-[10/7] w-full object-cover">
+          <span class="pointer-events-none absolute -left-8 -right-8 top-0 h-px bg-white/15" data-kader="x" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -left-8 -right-8 bottom-0 h-px bg-white/15" data-kader="x" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-8 -top-8 left-0 w-px bg-white/15" data-kader="y" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-8 -top-8 right-0 w-px bg-white/15" data-kader="y" aria-hidden="true"></span>
+          <img id="about-beeld" src="img/about.webp" alt="A blue planet rising over a dark, rocky horizon" width="1000" height="700" loading="lazy" class="aspect-[10/7] w-full object-cover">
           <span class="frame-corner -left-[0.32rem] -top-[0.55rem]" aria-hidden="true">+</span>
           <span class="frame-corner -right-[0.32rem] -top-[0.55rem]" aria-hidden="true">+</span>
           <span class="frame-corner -bottom-[0.5rem] -left-[0.32rem]" aria-hidden="true">+</span>
@@ -285,7 +299,9 @@
 
     <!-- 5. EXPERIENCE -->
     <section id="experience" aria-labelledby="experience-titel" class="relative isolate">
-      <svg id="ring-planeet" class="pointer-events-none absolute -right-24 top-4 -z-10 hidden w-[34rem] md:block lg:right-0" viewBox="0 0 600 420" fill="none" aria-hidden="true">
+      <!-- Wrapper voor de scroll-parallax; de svg zelf zweeft al op en neer -->
+      <div id="ring-wrap" class="pointer-events-none absolute -right-24 top-4 -z-10 hidden w-[34rem] md:block lg:right-0" aria-hidden="true">
+      <svg id="ring-planeet" class="w-full" viewBox="0 0 600 420" fill="none">
         <defs>
           <radialGradient id="ring-bol" cx="0.35" cy="0.3" r="0.8">
             <stop offset="0" stop-color="#4f7bff"/>
@@ -311,6 +327,7 @@
           <path d="M60 240 A300 95 0 0 0 660 240" stroke="#6f93ff" stroke-opacity="0.3" stroke-width="1"/>
         </g>
       </svg>
+      </div>
 
       <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
         <div class="lg:col-span-4">
@@ -331,7 +348,7 @@
     <section id="contact" aria-labelledby="contact-titel" class="relative">
       <div class="mx-auto max-w-6xl px-4 py-16 lg:px-8 lg:py-20">
         <div id="cta-kader" class="relative flex flex-col gap-8 overflow-hidden rounded-2xl border border-white/10 bg-void/60 p-8 backdrop-blur-sm md:flex-row md:items-center md:justify-between lg:px-12 lg:py-10">
-          <span class="pointer-events-none absolute -bottom-px left-1/4 h-px w-1/2 bg-nebula/70 shadow-[0_0_24px_4px_rgb(61_107_245/0.6)]" aria-hidden="true"></span>
+          <span id="cta-gloed" class="pointer-events-none absolute -bottom-px left-1/4 h-px w-1/2 bg-nebula/70 shadow-[0_0_24px_4px_rgb(61_107_245/0.6)]" aria-hidden="true"></span>
           <span class="frame-corner right-6 top-5" aria-hidden="true">+</span>
           <div>
             <p class="eyebrow">Get in touch</p>

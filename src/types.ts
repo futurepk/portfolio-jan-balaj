@@ -28,7 +28,16 @@ export interface SkillGroep {
 
 export type ProjectSoort = "Website" | "Web Design" | "Web App" | "Landing Page" | "Product Page";
 
-export interface Project {
+// Discriminated union: een project dat nog niet af is, heeft (nog) geen titel,
+// link of beeld. De kaart toont dan "Coming soon".
+export type Project = AfgewerktProject | KomendProject;
+
+export interface KomendProject {
+  readonly status: "binnenkort";
+}
+
+export interface AfgewerktProject {
+  readonly status: "klaar";
   readonly titel: string;
   readonly soort: ProjectSoort;
   readonly uitleg: string;
